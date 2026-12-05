@@ -3,7 +3,7 @@
 <package format="3">
   <name>orchestrator_demo</name>
   <version>0.1.0</version>
-  <description>BlockCut 风格编排层示例：状态机 + 超时 + 报警聚合，指挥 mock 感知/机械臂节点</description>
+  <description>工业上位机风格编排层示例：状态机 + 超时 + 报警聚合，指挥 mock 感知/机械臂节点</description>
   <maintainer email="wangyukang412@gmail.com">JamesWang</maintainer>
   <license>MIT</license>
 
