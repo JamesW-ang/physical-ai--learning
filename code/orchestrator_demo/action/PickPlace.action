@@ -1,0 +1,9 @@
+# Goal: 目标物体在相机坐标系下的位姿（真实接入时可用 remap 适配 Isaac ROS 输出话题）
+geometry_msgs/PoseStamped target_pose
+---
+# Result
+bool success
+string message
+---
+# Feedback
+string phase

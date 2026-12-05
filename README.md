@@ -37,9 +37,12 @@
     ├── docs/
     │   ├── 01-environment.md    # 环境搭建与验证
     │   ├── 02-pick-and-place.md # 官方 pick & place 工作流走查
-    │   └── 03-foundationpose.md # 6D 位姿与 FoundationPose 说明
+    │   ├── 03-foundationpose.md # 6D 位姿与 FoundationPose 说明
+    │   └── 04-orchestrator-demo.md # C++ 编排层 demo
     ├── scripts/
     │   └── check_env.sh         # 一键检查本机是否够格
+    ├── code/
+    │   └── orchestrator_demo/   # C++ 编排层 demo（状态机+超时+报警）
     └── .gitignore
 
 ## 关键链接
@@ -56,3 +59,14 @@
 
 - 所有内容为仿真/公开资料，不含任何公司内部资料或保密内容。
 - Isaac ROS 版本迭代快，命令与教程以官方 release 分支文档为准（见 docs/ 内对应链接）。
+
+## 进阶：C++ 编排层 demo
+
+docs/04-orchestrator-demo.md 里的 code/orchestrator_demo 是一个可直接编译的 ROS2 包：
+用 BlockCut 的"制度层"（状态机 + 超时 + 报警聚合）编排 mock 感知节点和 mock 机械臂节点。
+
+    ros2 launch orchestrator_demo demo.launch.py
+    ros2 service call /orchestrator/start std_srvs/srv/Trigger "{}"
+
+跑通后再把 mock 换成 Isaac ROS 的真实节点（FoundationPose / MoveIt2 / manipulation app），
+编排层不用改。
