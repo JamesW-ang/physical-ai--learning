@@ -62,7 +62,7 @@
 ## 进阶：C++ 编排层 demo
 
 docs/04-orchestrator-demo.md 里的 code/orchestrator_demo 是一个可直接编译的 ROS2 包：
-用 BlockCut 的"制度层"（状态机 + 超时 + 报警聚合）编排 mock 感知节点和 mock 机械臂节点。
+用典型工业上位机的"制度层"（状态机 + 超时 + 报警聚合）编排 mock 感知节点和 mock 机械臂节点。
 
     ros2 launch orchestrator_demo demo.launch.py
     ros2 service call /orchestrator/start std_srvs/srv/Trigger "{}"

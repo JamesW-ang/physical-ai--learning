@@ -1,12 +1,12 @@
-// 编排层节点：仿 BlockCut 的"制度层"——状态机、带超时的动作调用、报警聚合。
+// 编排层节点：仿典型工业上位机的"制度层"——状态机、带超时的动作调用、报警聚合。
 // 感知/规划/执行全部走 ROS 接口，本节点不实现任何视觉或运控算法。
 //
 // 对应关系：
-//   BlockCut.StartRun / StopRun       -> SetPhase + /orchestrator/start 服务
-//   BlockCut.WaitSignal(isSet,clear,timeout,errorCode,desc)
+//   StartRun / StopRun                -> SetPhase + /orchestrator/start 服务
+//   WaitSignal(isSet,clear,timeout,errorCode,desc)
 //                                     -> StartPick + Watchdog + OnAlarm(code)
-//   BlockCut.OnAlarm(errorCode,msg)   -> OnAlarm 聚合 + /orchestrator/alarms 话题
-//   BlockCut 6 个工作线程             -> 外部独立节点（感知/规划/执行）
+//   OnAlarm(errorCode,msg)            -> OnAlarm 聚合 + /orchestrator/alarms 话题
+//   上位机内的 6 个工作线程           -> 外部独立节点（感知/规划/执行）
 #include <chrono>
 #include <mutex>
 #include <string>

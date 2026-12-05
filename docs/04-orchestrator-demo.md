@@ -1,10 +1,10 @@
-# 04 C++ 编排层 demo（BlockCut 式制度层）
+# 04 C++ 编排层 demo（上位机式制度层）
 
 产出物：code/orchestrator_demo（ROS2 ament_cmake 包）。
 
 ## 目的
 
-验证一件事：BlockCut 那套"流程显式、动作有超时、报警可追溯"的制度层，
+验证一件事：典型单进程上位机那套"流程显式、动作有超时、报警可追溯"的制度层，
 在 ROS 里可以原样长在**一个编排节点**上，而感知/规划/执行仍然是外部节点。
 
 ## 结构
@@ -16,9 +16,9 @@
     ├── src/mock_robot_node.cpp        # mock 机械臂（work_ms 模拟运动，fail 模拟失败）
     └── launch/demo.launch.py          # 三节点一键拉起
 
-## 概念映射（BlockCut -> ROS）
+## 概念映射（上位机 -> ROS）
 
-| BlockCut | 本 demo |
+| 上位机 | 本 demo |
 |---|---|
 | StartRun/StopRun | SetPhase + /orchestrator/start (std_srvs/Trigger) |
 | WaitSignal(isSet, timeout, errorCode, desc) | StartPick + Watchdog + OnAlarm(code) |
@@ -69,4 +69,4 @@
 - **回调里不等待**：单线程 Executor 下若在订阅回调里 wait，会卡死看门狗和取消逻辑；
   所以用 async_send_goal + result 回调 + 独立看门狗，超时判定与结果处理解耦。
 - **超时只报一次**：timeout_reported_ 防止取消后的 CANCELED 结果重复报警。
-- **报警聚合**：同码计数，和 BlockCut 的 AlarmStat 一致，便于现场判断"偶发还是持续"。
+- **报警聚合**：同码计数，和上位机的 AlarmStat 一致，便于现场判断"偶发还是持续"。
